@@ -1,0 +1,86 @@
+{
+  "routing_header": {
+    "generated": "2026-05-12T18:28:20Z",
+    "job_id": "telemanus-ollama-monitor-1773612500",
+    "gold": "telemanus",
+    "task_count": 5,
+    "routes": [
+      {
+        "sequence": 1,
+        "task_id": "t001",
+        "color": "violet",
+        "agent_id": "telemanus_violet",
+        "model": "ollama/qwen3:8b",
+        "rationale": "Architecture planning with written design doc output \u2014 no code, pure research and structured documentation across API endpoints, GPU stats, widget layout, and packaging strategy.",
+        "depends_on": [],
+        "check_with": "telemanus"
+      },
+      {
+        "sequence": 2,
+        "task_id": "t002",
+        "color": "orange",
+        "agent_id": "telemanus_orange",
+        "model": "ollama/qwen2.5-coder:32b",
+        "rationale": "Full Python implementation of monitor.py involving threading, tkinter GUI, urllib HTTP polling, SSH subprocess parsing, and dark-theme layout \u2014 orange owns all code implementation.",
+        "depends_on": [
+          1
+        ],
+        "check_with": "telemanus"
+      },
+      {
+        "sequence": 3,
+        "task_id": "t002-grey",
+        "color": "grey",
+        "agent_id": "telemanus_grey",
+        "model": "ollama/ministral-3:8b",
+        "rationale": "Review the output of t002. Check for correctness, code quality, edge cases, and any issues. Provide a final engineering verdict.",
+        "depends_on": [
+          2
+        ],
+        "check_with": "telemanus"
+      },
+      {
+        "sequence": 4,
+        "task_id": "t003",
+        "color": "orange",
+        "agent_id": "telemanus_orange",
+        "model": "ollama/qwen2.5-coder:32b",
+        "rationale": "Writing launch.bat with multi-path fallback logic and PowerShell error pop-up is scripting/config work \u2014 orange handles scripts and configs alongside the SETUP.md companion file.",
+        "depends_on": [
+          3
+        ],
+        "check_with": "telemanus"
+      },
+      {
+        "sequence": 5,
+        "task_id": "t003-grey",
+        "color": "grey",
+        "agent_id": "telemanus_grey",
+        "model": "ollama/ministral-3:8b",
+        "rationale": "Review the output of t003. Check for correctness, code quality, edge cases, and any issues. Provide a final engineering verdict.",
+        "depends_on": [
+          4
+        ],
+        "check_with": "telemanus"
+      }
+    ],
+    "parallel_groups": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ]
+    ],
+    "red_confidence": 0.95
+  }
+}
